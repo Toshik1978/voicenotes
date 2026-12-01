@@ -7,7 +7,7 @@ require (
 	github.com/gen2brain/malgo v0.11.28
 	go.uber.org/zap v1.28.0
 	gopkg.in/telebot.v4 v4.0.0
-	modernc.org/sqlite v1.62.0
+	modernc.org/sqlite v1.63.0
 )
 
 require (
