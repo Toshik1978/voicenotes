@@ -5,6 +5,9 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: Anton Krivenko
   source: superpowers:commands/execute.md
+  version: 1.1.0
+user-invocable: true
+disable-model-invocation: false
 ---
 
 Invoke the `superpowers:using-spec-kit` skill with the Skill tool and follow it from its

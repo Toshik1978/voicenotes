@@ -2,9 +2,12 @@
   "schema_version": "1.0",
   "extensions": {
     "superpowers": {
-      "version": "0.15.2",
-      "source": "local",
-      "manifest_hash": "sha256:5db32ac7077be45f44654cead84288b7c2bb188270c9ffcc8b14355bb67c5617",
+      "version": "1.1.0",
+      "source": {
+        "kind": "catalog",
+        "catalog": "superpowers"
+      },
+      "manifest_hash": "sha256:7bce44a9586235f27dd1864c0de7898b7e9febca029a7aa2232e7f5159fa53cf",
       "enabled": true,
       "priority": 10,
       "registered_commands": {

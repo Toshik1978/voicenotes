@@ -1,0 +1,20 @@
+# Spec Kit extension catalogs for a project using the superpowers extension.
+# Copy to .specify/extension-catalogs.yml. A project file replaces Spec Kit's
+# built-in catalog stack, so the first two entries restore it; the third lets
+# `specify extension add/update superpowers` find superpowers' releases.
+catalogs:
+  - name: default
+    url: https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.json
+    priority: 1
+    install_allowed: true
+    description: Built-in catalog of installable extensions
+  - name: community
+    url: https://raw.githubusercontent.com/github/spec-kit/main/extensions/catalog.community.json
+    priority: 2
+    install_allowed: false
+    description: Community-contributed extensions (discovery only)
+  - name: superpowers
+    url: https://raw.githubusercontent.com/Toshik1978/claude-code-plugins/main/plugins/superpowers/speckit-catalog.json
+    priority: 3
+    install_allowed: true
+    description: The superpowers hand-off extension
