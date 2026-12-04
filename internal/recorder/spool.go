@@ -256,7 +256,7 @@ func (s *DirSpool) FreeBytes() (int64, error) {
 		return 0, fmt.Errorf("spool: statfs: %w", err)
 	}
 
-	free := st.Bavail * uint64(st.Bsize) //nolint:gosec // block size is positive
+	free := st.Bavail * blockSize(&st)
 
 	return int64(min(free, math.MaxInt64)), nil
 }

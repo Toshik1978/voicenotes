@@ -39,7 +39,15 @@ func hostSysfs(root string) Sysfs {
 				return "", fmt.Errorf("micdev: resolve %s: %w", rel, err)
 			}
 
-			out, err := filepath.Rel(root, resolved)
+			// Relate to the resolved root too: the root itself may sit
+			// behind a symlink (macOS temp dirs live under /var ->
+			// /private/var).
+			base, err := filepath.EvalSymlinks(root)
+			if err != nil {
+				return "", fmt.Errorf("micdev: resolve root: %w", err)
+			}
+
+			out, err := filepath.Rel(base, resolved)
 			if err != nil {
 				return "", fmt.Errorf("micdev: relate %s: %w", resolved, err)
 			}
