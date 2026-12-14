@@ -120,7 +120,7 @@ func TestParseUploadOffsetTimeBecomesUTC(t *testing.T) {
 	if rej != nil {
 		t.Fatal(rej)
 	}
-	if up.startedAt != time.Date(2026, 11, 20, 6, 30, 1, 0, time.UTC) {
+	if !up.startedAt.Equal(time.Date(2026, 11, 20, 6, 30, 1, 0, time.UTC)) {
 		t.Fatalf("startedAt = %v", up.startedAt)
 	}
 }
@@ -181,7 +181,7 @@ func TestParseStarted(t *testing.T) {
 	if rej != nil {
 		t.Fatal(rej)
 	}
-	if name != "bedside" || at != time.Date(2026, 11, 20, 6, 30, 1, 500000000, time.UTC) {
+	if name != "bedside" || !at.Equal(time.Date(2026, 11, 20, 6, 30, 1, 500000000, time.UTC)) {
 		t.Fatalf("got %v %q", at, name)
 	}
 

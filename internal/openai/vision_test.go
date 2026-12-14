@@ -94,8 +94,10 @@ func TestVisionNoKeyNoAuthHeader(t *testing.T) {
 func TestVisionCapsRunes(t *testing.T) {
 	long := strings.Repeat("я", 2500)
 	v := newTestVision(t, func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).
-			Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"content": long}}}})
+		body := map[string]any{"choices": []any{map[string]any{"message": map[string]any{"content": long}}}}
+		if err := json.NewEncoder(w).Encode(body); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}, nil)
 	text, out := v.Describe(context.Background(), []byte("i"), "image/png")
 	if out.Class != capture.ClassOK || len([]rune(text)) != 2000 {

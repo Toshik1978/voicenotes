@@ -1,7 +1,7 @@
 package memos
 
 import (
-	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"strings"
@@ -20,12 +20,15 @@ func TestListInboxPagesAndMaps(t *testing.T) {
 		queries = append(queries, q)
 		switch q.Get("pageToken") {
 		case "":
-			fmt.Fprint(
+			_, _ = io.WriteString(
 				w,
 				`{"memos":[{"name":"memos/a","content":"one #inbox","createTime":"2026-03-04T05:06:07Z","property":{"hasTaskList":true}}],"nextPageToken":"p2"}`,
 			)
 		case "p2":
-			fmt.Fprint(w, `{"memos":[{"name":"memos/b","content":"two","createTime":"2026-03-05T05:06:07Z"}]}`)
+			_, _ = io.WriteString(
+				w,
+				`{"memos":[{"name":"memos/b","content":"two","createTime":"2026-03-05T05:06:07Z"}]}`,
+			)
 		default:
 			w.WriteHeader(http.StatusBadRequest)
 		}
@@ -68,7 +71,7 @@ func TestListInboxCustomTagIsQuoted(t *testing.T) {
 	var filter string
 	f.list = func(w http.ResponseWriter, q url.Values) {
 		filter = q.Get("filter")
-		fmt.Fprint(w, `{}`)
+		_, _ = io.WriteString(w, `{}`)
 	}
 	c := newClient(t, f, func(cfg *Config) { cfg.InboxTag = `we"ird\` })
 
@@ -87,8 +90,11 @@ func TestListInboxErrors(t *testing.T) {
 		list func(http.ResponseWriter, url.Values)
 	}{
 		{"server error", func(w http.ResponseWriter, _ url.Values) { w.WriteHeader(http.StatusInternalServerError) }},
-		{"malformed", func(w http.ResponseWriter, _ url.Values) { fmt.Fprint(w, `<html>`) }},
-		{"token loop", func(w http.ResponseWriter, _ url.Values) { fmt.Fprint(w, `{"nextPageToken":"same"}`) }},
+		{"malformed", func(w http.ResponseWriter, _ url.Values) { _, _ = io.WriteString(w, `<html>`) }},
+		{
+			"token loop",
+			func(w http.ResponseWriter, _ url.Values) { _, _ = io.WriteString(w, `{"nextPageToken":"same"}`) },
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -119,7 +125,7 @@ func TestListInboxExplicitPrefixFetchesOwner(t *testing.T) {
 		if !strings.Contains(q.Get("filter"), `creator == "users/7"`) {
 			t.Errorf("filter = %q", q.Get("filter"))
 		}
-		fmt.Fprint(w, `{}`)
+		_, _ = io.WriteString(w, `{}`)
 	}
 	c := newClient(t, f, func(cfg *Config) { cfg.APIPrefix = "/api" })
 	if _, err := c.ListInbox(ctx()); err != nil {
@@ -130,7 +136,7 @@ func TestListInboxExplicitPrefixFetchesOwner(t *testing.T) {
 func TestListInboxToleratesOneBadNote(t *testing.T) {
 	f := newFake("/api/v1")
 	f.list = func(w http.ResponseWriter, _ url.Values) {
-		fmt.Fprint(w, `{"memos":[`+
+		_, _ = io.WriteString(w, `{"memos":[`+
 			`{"name":"x","createTime":"2026-03-04T05:06:07Z"},`+
 			`{"name":"memos/a","createTime":"nope"},`+
 			`{"name":"memos/b","createTime":"2026-03-05T05:06:07Z"}]}`)

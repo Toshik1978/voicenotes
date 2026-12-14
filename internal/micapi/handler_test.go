@@ -530,7 +530,7 @@ func TestStartedAccepted(t *testing.T) {
 	}
 	select {
 	case c := <-e.notices.started:
-		if c.id != 42 || c.at != time.Date(2026, 11, 20, 6, 30, 1, 500000000, time.UTC) {
+		if c.id != 42 || !c.at.Equal(time.Date(2026, 11, 20, 6, 30, 1, 500000000, time.UTC)) {
 			t.Fatalf("call = %+v", c)
 		}
 		if !c.deadline || c.ctxErr != nil {
